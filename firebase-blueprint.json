@@ -1,0 +1,58 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "User enrollment in a specific course level",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "level": { "type": "string", "enum": ["Básico", "Intermédio", "Avançado"] },
+        "status": { "type": "string", "enum": ["pending", "active"] },
+        "enrolledAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "level", "status"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "Course lesson content",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "level": { "type": "string", "enum": ["Básico", "Intermédio", "Avançado"] },
+        "order": { "type": "integer" }
+      },
+      "required": ["title", "videoUrl", "level", "order"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/enrollments/{enrollmentId}": {
+      "schema": "Enrollment",
+      "description": "User course enrollments"
+    },
+    "/lessons/{lessonId}": {
+      "schema": "Lesson",
+      "description": "Course lessons"
+    }
+  }
+}
